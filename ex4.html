@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CGPA Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>CGPA Calculator</h2>
+    <label for="grades">Grades (e.g., 8,9,7):</label>
+    <input type="text" id="grades" placeholder="Enter grades separated by commas">
+
+    <label for="credits">Credits (e.g., 3,4,2):</label>
+    <input type="text" id="credits" placeholder="Enter credits separated by commas">
+
+    <button id="calculateBtn">Calculate CGPA</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("calculateBtn").addEventListener("click", function () {
+      const grades = document.getElementById("grades").value.split(',').map(Number);
+      const credits = document.getElementById("credits").value.split(',').map(Number);
+
+      if (grades.length !== credits.length || grades.includes(NaN) || credits.includes(NaN)) {
+        document.getElementById("result").innerText = "Please enter valid, matching values.";
+        return;
+      }
+
+      let totalPoints = 0, totalCredits = 0;
+      for (let i = 0; i < grades.length; i++) {
+        totalPoints += grades[i] * credits[i];
+        totalCredits += credits[i];
+      }
+
+      const cgpa = (totalPoints / totalCredits).toFixed(2);
+      document.getElementById("result").innerText = `Your CGPA is: ${cgpa}`;
+    });
+  </script>
+</body>
+</html>
